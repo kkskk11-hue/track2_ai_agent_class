@@ -59,4 +59,4 @@
 | 문제 | 수정 파일 | 이 표에서 영향받는 기능 | 상태 |
 |---|---|---|---|
 | 2 | catalog/pricing.py(새 파일) · catalog/shop_views.py · catalog/templatetags/member.py · templates/partials/header_extra.html(공용) | F-PRICING-001~007 | 수정함(`fixed-2`) — 위 표의 F-PRICING 코드 칸에 `catalog/pricing.py:member_price` · `discount_rate`와 `templatetags/member.py:discount_rate`를 더했다 |
-| 3 | reservations/views.py | F-PICKUP-001 · 002 · 003 · 004 · 005 · 006 · 007 · 008 · 009 | 수정 예정 |
+| 3 | reservations/views.py | F-PICKUP-001 · 002 · 003 · 004 · 005 · 006 · 007 · 008 · 009 | 수정함(`reservations/views.py:reservation_new` 두 줄: 휴무 요일 비교 · 하루 한도 합계). 파일 · 함수가 그대로라 위 표의 F-PICKUP 코드 칸은 바뀌지 않았다 |
