@@ -31,13 +31,13 @@
 | F-CATALOG-008 | 상품마다 자기 종류 이름이 종류 칸에 보인다 | catalog/views.py:product_list · templates/catalog/product_list.html | T-CATALOG-008-FUNC-001 → test_c1_each_row_shows_its_own_category | C1 |
 | F-CATALOG-009 | 상품 상세의 별점은 목록과 같게 보인다 | catalog/models.py:Product.rating_summary · catalog/shop_views.py:product_detail · templates/catalog/product_detail.html | T-CATALOG-009-FUNC-001 → test_d1_detail_rating_matches_list | D1 |
 | F-CATALOG-010 | 목록을 여는 쿼리 수가 상품 수와 무관하다(재현) | catalog/views.py:product_list · catalog/models.py:Product.ingredient_names · catalog/models.py:Product.stock_total · catalog/models.py:Product.rating_summary | T-CATALOG-010-REG-001 → test_g1_query_count_does_not_grow_with_products | G1 |
-| F-PRICING-001 | 일반 등급에는 모든 화면에서 정가가 보인다 | catalog/shop_views.py:product_detail · catalog/shop_views.py:cart_view · catalog/shop_views.py:order_create · catalog/templatetags/member.py:member_price | T-PRICING-001-FUNC-001 → test_p1_basic_tier_sees_list_price_everywhere | P1 |
-| F-PRICING-002 | 골드 회원가는 정가에서 할인율만큼 깎고 10원 미만을 버린 값이다 | catalog/shop_views.py:product_detail · catalog/shop_views.py:cart_view · catalog/shop_views.py:order_create · catalog/templatetags/member.py:member_price · templates/catalog/product_list.html | T-PRICING-002-FUNC-001 → test_p2_gold_price_drops_under_ten_won | P2 |
-| F-PRICING-003 | 줄 금액은 단가 × 수량이고, 합계는 줄 금액을 더한 값이다 | catalog/shop_views.py:cart_view · catalog/shop_views.py:order_create · templates/catalog/cart.html · templates/catalog/order_complete.html | T-PRICING-003-FUNC-001 → test_p3_line_is_unit_times_quantity_and_total_is_sum | P3 |
-| F-PRICING-004 | 헤더 배너의 할인율은 실제로 적용하는 할인율과 같다 | templates/partials/header_extra.html (공용) | T-PRICING-004-FUNC-001 → test_p4_banner_shows_applied_rate | P4 |
-| F-PRICING-005 | 장바구니 단가도 상세 화면의 회원가와 같다(재현) | catalog/shop_views.py:product_detail · catalog/shop_views.py:cart_view · catalog/shop_views.py:order_create | T-PRICING-005-REG-001 → test_c1_cart_unit_matches_detail_price | C1 |
-| F-PRICING-006 | 할인율 설정만 바꾸면 다섯 화면이 모두 따라간다(재현) | catalog/shop_views.py:product_detail · catalog/shop_views.py:cart_view · catalog/shop_views.py:order_create · catalog/templatetags/member.py:member_price · templates/partials/header_extra.html (공용) | T-PRICING-006-REG-001 → test_g1_screens_follow_the_rate_setting | G1 |
-| F-PRICING-007 | 할인율은 설정 한 곳에서만 읽고, 화면 코드에 숫자를 적지 않는다(재현) | catalog/shop_views.py · catalog/templatetags/member.py · templates/partials/header_extra.html (공용) | T-PRICING-007-REG-001 → test_g2_rate_is_read_from_setting_only | G2 |
+| F-PRICING-001 | 일반 등급에는 모든 화면에서 정가가 보인다 | catalog/pricing.py:member_price · catalog/shop_views.py:product_detail · catalog/shop_views.py:cart_view · catalog/shop_views.py:order_create · catalog/templatetags/member.py:member_price | T-PRICING-001-FUNC-001 → test_p1_basic_tier_sees_list_price_everywhere | P1 |
+| F-PRICING-002 | 골드 회원가는 정가에서 할인율만큼 깎고 10원 미만을 버린 값이다 | catalog/pricing.py:member_price · catalog/shop_views.py:product_detail · catalog/shop_views.py:cart_view · catalog/shop_views.py:order_create · catalog/templatetags/member.py:member_price · templates/catalog/product_list.html | T-PRICING-002-FUNC-001 → test_p2_gold_price_drops_under_ten_won | P2 |
+| F-PRICING-003 | 줄 금액은 단가 × 수량이고, 합계는 줄 금액을 더한 값이다 | catalog/pricing.py:member_price · catalog/shop_views.py:cart_view · catalog/shop_views.py:order_create · templates/catalog/cart.html · templates/catalog/order_complete.html | T-PRICING-003-FUNC-001 → test_p3_line_is_unit_times_quantity_and_total_is_sum | P3 |
+| F-PRICING-004 | 헤더 배너의 할인율은 실제로 적용하는 할인율과 같다 | templates/partials/header_extra.html (공용) · catalog/pricing.py:discount_rate · catalog/templatetags/member.py:discount_rate | T-PRICING-004-FUNC-001 → test_p4_banner_shows_applied_rate | P4 |
+| F-PRICING-005 | 장바구니 단가도 상세 화면의 회원가와 같다(재현) | catalog/pricing.py:member_price · catalog/shop_views.py:product_detail · catalog/shop_views.py:cart_view · catalog/shop_views.py:order_create | T-PRICING-005-REG-001 → test_c1_cart_unit_matches_detail_price | C1 |
+| F-PRICING-006 | 할인율 설정만 바꾸면 다섯 화면이 모두 따라간다(재현) | catalog/pricing.py:member_price · catalog/pricing.py:discount_rate · catalog/templatetags/member.py:discount_rate · catalog/shop_views.py:product_detail · catalog/shop_views.py:cart_view · catalog/shop_views.py:order_create · catalog/templatetags/member.py:member_price · templates/partials/header_extra.html (공용) | T-PRICING-006-REG-001 → test_g1_screens_follow_the_rate_setting | G1 |
+| F-PRICING-007 | 할인율은 설정 한 곳에서만 읽고, 화면 코드에 숫자를 적지 않는다(재현) | catalog/pricing.py:discount_rate(설정을 읽는 유일한 곳) · catalog/shop_views.py · catalog/templatetags/member.py · templates/partials/header_extra.html (공용) | T-PRICING-007-REG-001 → test_g2_rate_is_read_from_setting_only | G2 |
 | F-PICKUP-001 | 규칙을 모두 지킨 예약은 받고, 예약 1건과 매장 알림 1건을 저장한다 | reservations/views.py:reservation_new | T-PICKUP-001-FUNC-001 → test_ok_valid_reservation_is_saved_with_notification | OK |
 | F-PICKUP-002 | 픽업 시각은 영업시간 안, 마감 30분 전까지만 받는다 | reservations/views.py:reservation_new | T-PICKUP-002-FUNC-001 → test_rp2_pickup_time_within_hours_until_30_min_before_closing | RP2 |
 | F-PICKUP-003 | 픽업은 지금부터 2시간 뒤부터 받는다 | reservations/views.py:reservation_new | T-PICKUP-003-FUNC-001 → test_rp3_pickup_from_two_hours_after_now | RP3 |
@@ -52,11 +52,11 @@
 
 - 「예약 현황」 표가 날짜 · 매장 · 상품별 예약 합계와 한도 초과를 보인다 — `reservations/status.py:daily_status`. `notes/keep-3.md`와 「지킬 기능」 표에 없는 새 기능이다. 지킬 기능에 넣기로 정하면 다음 번호 F-PICKUP-010을 붙인다(정하기 전에는 ID를 쓰지 않는다. 한 번 붙인 ID는 다시 쓰지 못한다).
 
-## 수정 예정 (분석 추천안 기준, 아직 고치지 않았다)
+## 수정 이력
 
-고친 뒤 이 표의 코드 칸을 고쳐 적는다.
+고친 뒤 위 「기능 매핑」 표의 코드 칸을 고쳐 적는다. 상태가 「수정 예정」이면 아직 고치지 않은 것이다.
 
-| 문제 | 수정 파일 | 이 표에서 영향받는 기능 |
-|---|---|---|
-| 2 | catalog/pricing.py(새 파일) · catalog/shop_views.py · catalog/templatetags/member.py · templates/partials/header_extra.html(공용) | F-PRICING-001~007 |
-| 3 | reservations/views.py | F-PICKUP-001 · 002 · 003 · 004 · 005 · 006 · 007 · 008 · 009 |
+| 문제 | 수정 파일 | 이 표에서 영향받는 기능 | 상태 |
+|---|---|---|---|
+| 2 | catalog/pricing.py(새 파일) · catalog/shop_views.py · catalog/templatetags/member.py · templates/partials/header_extra.html(공용) | F-PRICING-001~007 | 수정함(`fixed-2`) — 위 표의 F-PRICING 코드 칸에 `catalog/pricing.py:member_price` · `discount_rate`와 `templatetags/member.py:discount_rate`를 더했다 |
+| 3 | reservations/views.py | F-PICKUP-001 · 002 · 003 · 004 · 005 · 006 · 007 · 008 · 009 | 수정 예정 |
